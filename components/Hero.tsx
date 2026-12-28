@@ -66,7 +66,7 @@ export default function Hero() {
 						asChild
 					>
 						<a href='https://github.com/pebtrocious/discordless'>
-							Contribute <FaGithub size={20} />
+							Source code <FaGithub size={20} />
 						</a>
 					</Button>
 					<Button

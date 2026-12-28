@@ -326,9 +326,6 @@ export default function DiscordIDVerificationPage() {
 								Every signature counts. But the real victory comes when we stop
 								relying on centralized platforms that always sell us out
 							</p>
-							<p className='text-sm font-medium'>
-								Feel free to add more petitions by contributing on github
-							</p>
 						</div>
 					</div>
 				);

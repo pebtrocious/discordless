@@ -52,3 +52,6 @@ next-env.d.ts
 *.sw?
 
 .env
+
+# cloudflare
+.wrangler/

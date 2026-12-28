@@ -3,25 +3,13 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
-import dbConnect from '@/lib/mongodb';
-// @ts-ignore
-import Alternative from '@/models/Alternative';
+import { getTopAlternatives } from '@/lib/db';
 import type { AlternativeLean } from '@/models/Alternative';
 
-export default async function LeaderboardSection() {
-	await dbConnect();
-	const alternativesUsers = await Alternative.find({})
-		.sort({ 'data.users.amount': -1 })
-		.limit(3)
-		.lean();
-	const alternativesRating = await Alternative.find({})
-		.sort({ 'data.users.rating': -1 })
-		.limit(3)
-		.lean();
-	const alternativesReccomend = await Alternative.find({})
-		.sort({ recommend: -1 })
-		.limit(3)
-		.lean();
+export default function LeaderboardSection() {
+	const alternativesUsers = getTopAlternatives('users');
+	const alternativesRating = getTopAlternatives('rating');
+	const alternativesReccomend = getTopAlternatives('recommend');
 	return (
 		<section className='py-8 sm:py-12 lg:py-16'>
 			<div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
@@ -145,7 +133,7 @@ function LeaderboardContent({
 										variant='secondary'
 										className='text-xs'
 									>
-										★ {item.data.users.rating}
+										★ {item.data.users.rating.toFixed(1)}
 									</Badge>
 									<Badge
 										variant='secondary'

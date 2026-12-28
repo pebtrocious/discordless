@@ -12,7 +12,8 @@ const faqItems = [
 	},
 	{
 		question: 'Information is outdated what should I do?',
-		answer: 'Send a request through request subpage',
+		answer:
+			'The project is closed, so the information here is an archive from 28 December 2026 and will not be updated',
 	},
 	{
 		question: 'Why being against ID verification?',
@@ -28,11 +29,11 @@ const faqItems = [
 	},
 	{
 		question: `Is this website vibecoded?`,
-		answer: `First version was indeed vibecoded because I didn't think it would get so much attention. This version is 100% AI free. Feel free to contribute on github`,
+		answer: `First version was indeed vibecoded because I didn't think it would get so much attention. This version is 100% AI free`,
 	},
 	{
 		question: `Can I put my app here?`,
-		answer: `You can request adding your app here if it isn't available yet, but beware that very small projects that came out of literally nowhere will be less visible due to lack of trust`,
+		answer: `No, the project is closed and new apps are no longer added`,
 	},
 ];
 

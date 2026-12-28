@@ -1,22 +1,10 @@
 # Discordless
 
-A web application for discovering, comparing, and rating alternatives to Discord.
+> **This project is closed.** The website stays online as a static archive of its state from 28 December 2026. Ratings and requests are no longer accepted and the data is not updated.
 
-Originally built as a front‑end using **Next.js 16 (App Router)** and **TypeScript**, the project also includes a simple backend model powered by **MongoDB** with **Mongoose**. It provides a modern, responsive UI with Tailwind CSS and a set of sectional components such as a hero banner, leaderboard, features list, and FAQ.
+A website for discovering and comparing alternatives to Discord.
 
----
-## TODO list
-  - [x] DB schemas
-    - [x] Alternative
-    - [x] Request
-  - [x] Pages
-    - [x] / (Home page)
-    - [x] /alternatives
-    - [x] /request
-    - [x] /why
-  - [x] Add opengraph and twitter meta tags
-  - [x] Security audit before deploy
-  - [] update README.md with proper instructions
+Built with **Next.js 16 (App Router)** and **TypeScript**. All pages are prerendered from a **SQLite** file into static HTML and served by **Cloudflare Workers** as static assets.
 
 ---
 
@@ -25,7 +13,7 @@ Originally built as a front‑end using **Next.js 16 (App Router)** and **TypeSc
 - **Next.js 16** with the new App Router
 - **React 19** and **TypeScript** for typed components
 - **Tailwind CSS** (v4) with `@tailwindcss/postcss`, `tw-animate-css` and utility helpers (`clsx`, `tailwind-merge`)
-- **Mongoose** for MongoDB integration
+- **SQLite** (built-in `node:sqlite`), read only at build time
 - Shadcn UI primitives located in `components/ui`
 - Static assets served from `public/`
 - ESLint configuration using `eslint-config-next`
@@ -41,6 +29,7 @@ Originally built as a front‑end using **Next.js 16 (App Router)** and **TypeSc
 │  next.config.ts
 │  postcss.config.mjs
 │  eslint.config.mjs
+│  wrangler.jsonc            # Cloudflare Workers config
 │
 ├─ app/                      # Next.js application router
 │   ├─ layout.tsx            # root layout (includes Header/Footer)
@@ -54,15 +43,17 @@ Originally built as a front‑end using **Next.js 16 (App Router)** and **TypeSc
 │   ├─ FAQSection.tsx
 │   ├─ Header.tsx
 │   ├─ Footer.tsx
-│   ├─ RecomendationSection.tsx
 │   └─ ui/                   # design system primitives (button, card, etc.)
 │
 ├─ lib/                      # utility helpers
-│   ├─ mongodb.ts            # mongoose connection helper
+│   ├─ db.ts                 # SQLite queries
 │   └─ utils.ts              # `cn` className helper
 │
-├─ models/                   # database models
-│   └─ Alternative.ts        # Mongoose schema + TS interfaces
+├─ data/
+│   └─ discordless.sqlite    # final database snapshot
+│
+├─ models/
+│   └─ Alternative.ts        # TS interfaces
 │
 ├─ public/                   # static files (favicon, images, etc.)
 ├─ components.json           # shadcn configuration
@@ -74,7 +65,7 @@ Originally built as a front‑end using **Next.js 16 (App Router)** and **TypeSc
 
 ## Database & Schema
 
-The application stores information about each "alternative" in a MongoDB collection. The schema (defined in `models/Alternative.ts`) includes:
+The application stores information about each "alternative" in the `alternatives` table of `data/discordless.sqlite`. The nested `data` object is stored as JSON. Types are defined in `models/Alternative.ts`:
 
 - **name**, **description**, **image**, **website**
 - **recommend** value that let's me change recommendations via database
@@ -88,43 +79,20 @@ The application stores information about each "alternative" in a MongoDB collect
   - `ai` for overall information about platform use of AI
   - `country` for now origin, maybe include more in future
 
-All types are exported as TypeScript interfaces for frontend use. A lean version `AlternativeLean` omits mongoose document methods for serializability.
-
-Ensure the `MONGODB_URI` environment variable is set before running the app.
-
 ---
 
 ## Running the App
 
-### 1. Install dependencies
+Requires Node.js 22.13 or newer.
 
 ```bash
 npm install
-# or yarn / pnpm / bun
+npm run dev      # development server on http://localhost:3000
+npm run build    # static site in out/
+npm run deploy   # build and upload to Cloudflare Workers
 ```
 
-### 2. Environment variables
-
-Create a `.env.local` file at the project root with at least:
-
-```env
-MONGODB_URI="mongodb://user:password@host:port/database"
-```
-
-### 3. Development server
-
-```bash
-npm run dev
-``` 
-
-Visit `http://localhost:3000`.
-
-### 4. Production
-
-```bash
-npm run build
-npm run start
-```
+`npm run deploy` needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (or `npx wrangler login`).
 
 ---
 
@@ -136,13 +104,4 @@ For some I either used free components from https://shadcnstudio.com or got insp
 
 ---
 
-## Contributing
-
-1. Fork this repo
-2. Create a branch (`git checkout -b feat/your-change`)
-3. Make your changes and run `npm run lint`
-4. Commit and push, then open a pull request
-
----
-
-Thanks for checking out **Discordless**! Feel free to open issues or discuss improvements.
+Thanks to everyone who rated, requested and contributed to **Discordless**!

@@ -44,12 +44,10 @@ const countDiscordFeatures = (discord: IDiscordData) =>
 
 interface AlternativesClientProps {
 	alternatives: AlternativeLean[];
-	ratedMap: Map<string, boolean>;
 }
 
 export default function AlternativesClient({
 	alternatives,
-	ratedMap,
 }: AlternativesClientProps) {
 	const [selected, setSelected] = useState<AlternativeLean | null>(null);
 	const [searchTerm, setSearchTerm] = useState('');
@@ -263,7 +261,6 @@ export default function AlternativesClient({
 							{selected && (
 								<AlternativeDetail
 									alternative={selected}
-									isRated={ratedMap.get(selected._id.toString())}
 									onClose={() => setSelected(null)}
 								/>
 							)}

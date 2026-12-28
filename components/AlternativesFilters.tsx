@@ -128,7 +128,7 @@ export default function AlternativesFilters({
 	};
 
 	const formattedUsers = minUsers
-		? parseInt(minUsers).toLocaleString({useGrouping: true})
+		? parseInt(minUsers).toLocaleString('en-US')
 		: '10,000';
 
 	return (

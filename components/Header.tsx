@@ -15,10 +15,6 @@ const navigationData = [
 		href: '/alternatives',
 	},
 	{
-		title: 'Send a request',
-		href: '/request',
-	},
-	{
 		title: 'Why it happens?',
 		href: '/why',
 	},
